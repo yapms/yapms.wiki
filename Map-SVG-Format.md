@@ -18,7 +18,7 @@ This wiki will describe the format of YAPms SVGs.
 # Classes
 ## regions
 Contains the shape data for all regions.
-* class: Used to track the region
+* region: Used to track the region
 * short-name: Displayed by the YAPms interface.
 * long-name: Displayed by the YAPms interface.
 * value: The point value that the region will add to a candidate.
