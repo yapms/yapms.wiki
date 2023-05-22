@@ -4,7 +4,7 @@ This wiki will describe the format of YAPms SVGs.
 ```
 <svg id="testing-map">
 <g class="regions" id="areas">
-  <path class="al" short-name="al" long-name="Alabama" value="9" />
+  <path region="al" short-name="al" long-name="Alabama" value="9" />
 </g>
 <g class="region-buttons">
   <rect for="ma" />
