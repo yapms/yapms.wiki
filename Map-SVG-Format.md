@@ -116,11 +116,11 @@ Then you need to select the larger of the 2 dots, use Shift to simultaneously se
 
 Now, you're going to take your SVG and copy it, and perhaps move it to some YAPMS-related folder. Then, you’re gonna open the copy:
 
-
+![Captura de tela 2023-06-13 155253](https://github.com/yapms/yapms/assets/137658832/7072df84-507e-46e8-9aa5-7384293c29d8)
 
 That’s a lot of stuff but most of it is unimportant for YAPMS. For our own convenience let’s just make it so all the tags/elements (code that looks like <this> is a tag or element) aren’t clumped up like this by using that search icon over there, typing “><” or “/><” into the top box, clicking the arrow to the left of it and typing “><” again and pressing shift+enter to separate all the tags from eachother:
 
-
+![Captura de tela 2023-06-13 180427](https://github.com/yapms/yapms/assets/137658832/ce1981ed-90c2-425e-b62c-a2c519d21304)
 
 Looks much better now. Now you’re gonna remove the width and height of the SVG. Don’t worry, the viewbox will take care of it, and YAPMS doesn’t even have a recognizable border in the first place, you can just zoom out and zoom into a distant spot with nothing in it. Then, you’re going to add in this chunk of code in this same region where you just deleted the width and height:
 
