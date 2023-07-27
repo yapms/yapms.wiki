@@ -170,14 +170,7 @@ Contains text that should be displayed over a region or region button. These wil
 
 ## Part 2.1 (continued)
 
-Then you will need to type in region IDs, short names, full names and the amount of EV/Seat/Deputy/MP/Whatever for each subdivision you have, one by one. This step is unfortunately entirely manual unless you’re actually good enough at this to figure out some mass-editing scheme yourself or know a program that does it for you. For the most critical part which is assigning each subdivision a unique region ID, Flizzy reccomended to me to paste this code into the console (accessed using the inspection tool with left click or ctrl+shift+i in Chrome), run the code by pressing enter and then exporting the SVG back out: (This code needs a rework!)
-
-`let i=0; const children = document.getElementsByClassName("regions")[0].children; for (i; i < children.length; i++) { children[i].setAttribute("region",i+1) }`
-
-Like so:
-
-![Captura de tela 2023-07-11 123734](https://github.com/yapms/yapms/assets/137658832/b423839f-8947-4da9-8301-7a9968e7b7f0)
-
+Then you will need to type in region IDs, short names, full names and the amount of EV/Seat/Deputy/MP/Whatever for each subdivision you have, one by one. This step is unfortunately entirely manual unless you’re actually good enough at this to figure out some mass-editing scheme yourself or know a program that does it for you. (Talk to Flizzy on the Discord if you need some code snippets to help w/ this)
 
 Doing all that assigning isn't too irritating if you’re under ~30 or so states but I imagine this can genuinely take 2 or 3 hours in bigger maps. But your map is already fully usable in YAPMS! Good job reading through this whole damn thing, it’s way larger than I expected it to be, and that’s because that image and map of Russia are cursed, lol. Because I thought the idea of a Democratic Russian Empire was cool and they actually held a large, modern election IRL in 1917 I learned pretty much everything you read in this text, LMAO.
 
