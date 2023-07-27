@@ -137,7 +137,7 @@ If you look at the stuff in this you’ll see Joe Biden and Donald Trump, becaus
 
 ## Part 2.1: Editing the path
 
-Well, now you're gonna get to the meat of this whole operation. First, you’re gonna add or replace a <g> with <g class=”regions” id=”areas”>. (If you downloaded an SVG with multiple groups or especially one of those really intricate ones that also have groups inside groups, the specific group you’re looking for is the one that contains all of the countries/states/subdivisions in it. To find out which group is that, click on “layer” and then “Layers and objects”.) Then you're gonna use the search and replace function on all the <path tags/elements and add a region (like the path ID inkscape gives, but for YAPMS), short name, long name and value (Long-name is if you use delegate edit while I think short-name and value are so the acronyms and EV count are added, if you choose to create the groups associated with them, that’s at the end of this tutorial) variables:
+Well, now you're gonna get to the meat of this whole operation. First, you’re gonna add or replace a <g> with the regions attribute (this attribute can have any value, Inkscape will not let you use an empty value (ex. <g regions="x">)). (If you downloaded an SVG with multiple groups or especially one of those really intricate ones that also have groups inside groups, the specific group you’re looking for is the one that contains all of the countries/states/subdivisions in it. To find out which group is that, click on “layer” and then “Layers and objects”.) Then you're gonna use the search and replace function on all the <path tags/elements and add a region (like the path ID inkscape gives, but for YAPMS), short name, long name and value (Long-name is if you use delegate edit while I think short-name and value are so the acronyms and EV count are added, if you choose to create the groups associated with them, that’s at the end of this tutorial) variables:
 
 ![Captura de tela 2023-06-15 145241](https://github.com/yapms/yapms/assets/137658832/812422ff-1088-4a23-a7e3-90e6d520326f)
 
@@ -146,14 +146,11 @@ To be clear, YAPMS SVGs need to follow this format:
 ## Format
 ```svg
 <svg id="testing-map">
-<g class="regions" id="areas">
+<g regions id="areas">
   <path region="al" short-name="al" long-name="Alabama" value="9" />
 </g>
-<g class="region-buttons">
-  <rect for="ma" />
-</g>
-<g class="region-texts">
-  <text for="oh" />
+<g region-texts>
+  <text for-region="oh" />
 </g>
 </svg>
 ```
@@ -167,19 +164,13 @@ Contains the shape data for all regions.
 * long-name: Displayed by the YAPms interface. (In edit and split mode)
 * value: The point value that the region will add to a candidate, in the US it's basically the. May also be displayed in the YAPMS interface 
 
-## region-buttons
-Contains buttons for regions. When a button is clicked, it will act the same as clicking the region itself. Generally these are used for very small regions.
-* for: The for property must match the class property of the region.
-
-**P.S:This feature is entirely equivalent to simply creating a new rectangular path in Inkscape and using union to join it together with whatever region it is supposed to be associated to, and the Devs are considering removing it for this reason.**
-
 ## region-texts
 Contains text that should be displayed over a region or region button. These will not be clickable, and all click actions will go through the text.
-* for: The for property must match the class property of the region.
+* for-region: The for property must match the region property of the region the text is for.
 
 ## Part 2.1 (continued)
 
-Then you will need to type in region IDs, short names, full names and the amount of EV/Seat/Deputy/MP/Whatever for each subdivision you have, one by one. This step is unfortunately entirely manual unless you’re actually good enough at this to figure out some mass-editing scheme yourself or know a program that does it for you. For the most critical part which is assigning each subdivision a unique region ID, Flizzy reccomended to me to paste this code into the console (accessed using the inspection tool with left click or ctrl+shift+i in Chrome), run the code by pressing enter and then exporting the SVG back out:
+Then you will need to type in region IDs, short names, full names and the amount of EV/Seat/Deputy/MP/Whatever for each subdivision you have, one by one. This step is unfortunately entirely manual unless you’re actually good enough at this to figure out some mass-editing scheme yourself or know a program that does it for you. For the most critical part which is assigning each subdivision a unique region ID, Flizzy reccomended to me to paste this code into the console (accessed using the inspection tool with left click or ctrl+shift+i in Chrome), run the code by pressing enter and then exporting the SVG back out: (This code needs a rework!)
 
 `let i=0; const children = document.getElementsByClassName("regions")[0].children; for (i; i < children.length; i++) { children[i].setAttribute("region",i+1) }`
 
@@ -196,13 +187,13 @@ That being said, there’s still one important thing left to explain, but it’s
 
 To add the text to the YAPMS-SVG like in the US map that YAPMS made first you needed to add the text in the original SVG before copying immediately before troubleshooting and edge-cases. (BTW, from my experience I’ve learned Inkscape can open YAPMS-custom SVGs just fine but if you make an edit and save it Inkscape can screw around with all the custom stuff this part is about, so don’t resort to this too often.)
 
-Then, you need to create a new group for the text called “region-texts”, and inside this group will be all the text in your map.
+Then, you need to create a new group for the text with a region-texts attribute, and inside this group will be all the text in your map.
 
-Then, for each text tag, you need to specify the region it applies to and which of the 2 t-spans within the text tag (assuming both and only a name and EV count were written, otherwise it doesn’t matter since there’s only one or you can have more than one t-span as a top class) displays on top and which one does on the bottom (and also receives whatever EV value you gave it).
+Then, for each text tag, you need to specify the region it applies to and which of the 2 t-spans within the text tag displays the name (does not need an additional attribute) and which one displays the value you gave the region (needs the value-text attribute).
 
-Lastly, you need to add fill="currentColor" to each t-span in your file so YAPMS changes the color of the text depending on if the candidate/party you selected is dark or bright. Here’s a finished example:
+Lastly, you need to add fill="currentColor" to the region-texts group in your file so YAPMS changes the color of the text depending on if the candidate/party you selected is dark or bright. Here’s a finished example:
 
-![Captura de tela 2023-06-20 155617](https://github.com/yapms/yapms/assets/137658832/066b1081-822d-4b99-b0d4-54e7e85234bf)
+![image](https://github.com/yapms/yapms/assets/42476312/82190633-c0d9-4dbf-a429-6aac90d70127)
 
 | Dark fill | Light fill |
 |----|----|
