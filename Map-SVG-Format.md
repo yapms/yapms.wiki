@@ -146,10 +146,10 @@ To be clear, YAPMS SVGs need to follow this format:
 ## Format
 ```svg
 <svg id="testing-map">
-<g regions id="areas">
+<g map-type="regions">
   <path region="al" short-name="al" long-name="Alabama" value="9" />
 </g>
-<g region-texts>
+<g map-type="region-texts">
   <text for-region="oh" />
 </g>
 </svg>
@@ -157,15 +157,15 @@ To be clear, YAPMS SVGs need to follow this format:
 
 And these variables mean:
 
-## regions
-Contains the shape data for all regions.
+## map-type="regions"
+This group contains the shape data for all regions. The properties for a region are as follows:
 * region: Used to track the region. Analoguous to an ID. You may just give the regions numbers for IDs but if you plan to add text, it's best to make these IDs actually name-like, like in the example above.
-* short-name: Displayed by the YAPms interface.
+* short-name: Displayed by the YAPms interface. Specifically in the region tooltip.
 * long-name: Displayed by the YAPms interface. (In edit and split mode)
 * value: The point value that the region will add to a candidate, in the US it's basically the. May also be displayed in the YAPMS interface 
 
-## region-texts
-Contains text that should be displayed over a region or region button. These will not be clickable, and all click actions will go through the text.
+## map-type="region-texts"
+This group contains text that should be displayed over a region or region button. These will not be clickable, and all click actions will go through the text.
 * for-region: The for property must match the region property of the region the text is for.
 
 ## Part 2.1 (continued)
