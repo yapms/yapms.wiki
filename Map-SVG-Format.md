@@ -112,7 +112,7 @@ Then you need to select the larger of the 2 dots, use Shift to simultaneously se
 
 # Part 2: Coding and Customizing
 
-(If any of this stuff ends up being complicated/unintuitive, just try to emulate Yapms’s early USA map [here](https://github.com/yapms/yapms/blob/main/apps/yapms/src/lib/assets/maps/usa/usa.svg).)
+(If any of this stuff ends up being complicated/unintuitive, just try to emulate Yapms’s 2024 Presidential USA map [here](https://github.com/yapms/yapms/blob/main/apps/yapms/src/lib/assets/maps/usa/usa-presidential-2024-blank.svg).)
 
 Now, you're going to take your SVG and copy it, and perhaps move it to some YAPMS-related folder. Then, you’re gonna open the copy:
 
