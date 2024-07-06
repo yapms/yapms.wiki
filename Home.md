@@ -1,1 +1,1 @@
-Welcome to the yapms-beta wiki!
+[How to create a custom map](https://github.com/yapms/yapms/wiki/Map-SVG-Format)
