@@ -25,11 +25,13 @@ Once you hit "Load Custom Map", YAPms will convert your GeoJSON or Shapefile bou
 ## From the Internet (More work!)
 For elections that may be more obscure, fictional, or from nations with less developed information services, using an SVG created by someone else can be useful. Such SVGs are often found on Wikipedia articles for elections. Once you have downloaded your desired SVG file, just open it in Inkscape.
 
-# Part 3: Adding basic attributes
+# Part 3: Adding basic structure
 A YAPms map relies upon some basic structure to be usable within the app. There are three rules you must follow:
 - The SVG must consist of a group element `<g>` with the `map-type` attribute set to "regions". 
 - This `<g>` must be full of `<path>` elements, each of which represents one region.
 - Each `<path>` element must have a unique value for the `region` property, to distinguish it from other `<path>` elements.
+
+**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed later in this part).
 
 For example, here is what a simple map that follows these three rules looks like in the XML editor:
 
@@ -37,7 +39,34 @@ For example, here is what a simple map that follows these three rules looks like
 
 On the side, you can see the `map-type` attribute is set to "regions" for this group, as it should be.
 
-**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed later in this part).
+## The group element
+The SVG you've downloaded from the internet should have a bunch of different regions. It might be that these regions are contained in groups already, like on [this map](https://en.wikipedia.org/wiki/2023_Toronto_mayoral_by-election#/media/File:Toronto_mayoral_election,_2023_results_by_ward.svg) of the Toronto mayoral election:
+
+![image](https://github.com/user-attachments/assets/fb832e90-cb5a-422c-a9e5-0ffa19dfe875)
+
+_Example of a bunch of groups in the XML Editor_
+
+You don't want these groups. To get rid of them and be left with just `<path>` objects for your regions, select each group in the XML editor and ungroup them, either by using Object>Ungroup in the topbar, or Ctrl+U.
+
+![image](https://github.com/user-attachments/assets/661dfca5-fbb9-4a34-96cb-33b18eeb6137)
+
+_Example of no groups in the XML Editor_
+
+Now, you want to group all of your region paths together into one big group. To do this, select all of the <path> elements on your map and group them together using Object>Group in the topbar, or Ctrl+G.
+
+![image](https://github.com/user-attachments/assets/dfe34a54-5ebe-4007-9665-05b709d94393)
+
+_Example of all region paths in one big group in the XML Editor_
+
+Now, for YAPms to recognize that this group contains all of your region elements, you must add the `map-type` attribute to this group and set it to "regions". You can do this in the XML Editor by selecting your group element, pressing the + button in the top left corner of the attributes section, typing in "map-type" for Attribute Name, and "regions" for Attribute Value
+
+![image](https://github.com/user-attachments/assets/4dba01aa-48c3-4365-a837-e11eb7d26c34)
+
+_Example of correctly set map-type attribute_
+
+If you import your map into YAPms after this stage, if all is done correctly, you should be able to interact with your regions, but only one region should be updated when you do. We will fix this in the next section.
+
+## Setting the region attribute
 
 ## Pitfalls/Debugging
 Some common missteps happen during the process of adding this structure to a map. These often have simple fixes.
