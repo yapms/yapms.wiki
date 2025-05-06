@@ -37,7 +37,18 @@ For example, here is what a simple map that follows these three rules looks like
 
 On the side, you can see the `map-type` attribute is set to "regions" for this group, as it should be.
 
-**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed next).
+**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed later in this part).
+
+## Pitfalls/Debugging
+Some common missteps happen during the process of adding this structure to a map. These often have simple fixes.
+- When I import my map into YAPms, I cannot interact with any of the regions!
+    - You are likely missing the `map-type` attribute on your group element, `map-type` is set to something other than "regions", or you have no group at all.
+- I can interact with my regions, but clicking on one of my regions changes a different region than the one I clicked!
+    - Two of your `<path>` elements have the region attribute set to the same value, or do not have the `region` attribute set at all. This attribute **must** be unique.
+- I have a group with the `map-type` property set correctly, but I cannot interact with my regions still!
+    - Check that the elements in that group are `<path>` elements specifically. YAPms does not work with other types like `<polygon>`.
+
+## Value attribute
 
 Additionally, for regions to have "value" (e.g, electoral vote counts for a US Presidential map), YAPms relies on each `<path>`/region element having the `value` attribute set. This attribute must be set to a numerical value, and can take on decimal values. Here is an example of attributes for a region worth 12:
 
