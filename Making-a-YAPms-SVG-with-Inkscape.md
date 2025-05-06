@@ -66,12 +66,12 @@ _Example of correctly set map-type attribute_
 
 If you import your map into YAPms after this stage, if all is done correctly, you should be able to interact with your regions, but only one region should be updated when you do. We will fix this in the next section.
 
-![Toronto_mayoral_election,_2023_results_by_ward](https://github.com/user-attachments/assets/8b4368ce-b9f9-466d-880b-5498f38141b8)
+![clickSame](https://github.com/user-attachments/assets/f72c59ae-d012-4509-9c08-1eb413318a48)
 
 _Example of interactions only updating one region_
 
 ## Setting the region attribute
-As mentioned in the end of the last section, only one region will be updated regardless of which region you click. This is obviously not what you want. To fix this, we need to set the region attribute on each `<path>`/region element to a unique value for that region. This can be done in the XML Editor by 
+As mentioned in the end of the last section, only one region will be updated regardless of which region you click. This is obviously not what you want. To fix this, we need to set the region attribute on each `<path>`/region element to a unique value for that region. This can be done in the XML Editor by [continue, got interrupted by end of shift] 
 
 ## Pitfalls/Debugging
 Some common missteps happen during the process of adding this structure to a map. These often have simple fixes.
