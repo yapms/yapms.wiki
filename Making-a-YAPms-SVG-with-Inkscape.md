@@ -1,7 +1,10 @@
 # This page is under construction.
 
 # Part 1: Tools
-For this guide, the only tool you'll need is [Inkscape](https://inkscape.org/), a program for editing SVG files.
+For this guide, the only tool you'll need is [Inkscape](https://inkscape.org/), a program for editing SVG files. Throughout this guide, having the XML Editor open in Inkscape will be crucial. The XML Editor can be opened using this button in the top bar, or the corresponding shortcut, Ctrl+Shift+X:
+
+![image](https://github.com/user-attachments/assets/78a82463-4aec-4d59-8cc5-a3fd072ad6b3)
+
 
 # Part 2: Obtaining an SVG
 There are two ways to get an SVG to be edited in Inkscape. The first is by importing a GeoJSON or Shapefile into YAPms at https://yapms.com/app/imported, which will automate much of the work for you. The second method is by downloading an SVG from online (Wikipedia usually has good ones) and setting all attributes yourself. You could also trace an image, which is covered in [this Inkscape guide](https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html).
@@ -13,20 +16,34 @@ Most developed nations and subdivisions have geographic portals with files conta
 
 The options that are interest in our case is the "Shapefile" and "GeoJSON" options. Either of these options work for YAPms, but GeoJSON is usually a little easier to work with as it is only one file. Once I have downloaded one of these files, I can navigate to https://yapms.com/app/imported (or open the "Custom Map" dialog).
 
+From here, I can upload my GeoJSON or Shapefile using the provided file input, and change the projection.
+
+<img src="https://github.com/user-attachments/assets/9bbf55d5-8a67-4c44-98fb-cf64fcd8af41" width="300px"/>
+
+Once you hit "Load Custom Map", YAPms will convert your GeoJSON or Shapefile boundaries into a YAPms-compatible SVG, with all the basic structure done. To download this SVG for further work, press the "Export Current Map as SVG" button on the bottom of the Custom Map dialog. You can now open this SVG in Inkscape.
+
+## From the Internet (More work!)
+For elections that may be more obscure, fictional, or from nations with less developed information services, using an SVG created by someone else can be useful. Such SVGs are often found on Wikipedia articles for elections. Once you have downloaded your desired SVG file, just open it in Inkscape.
+
 # Part 3: Adding basic attributes
 A YAPms map relies upon some basic structure to be usable within the app. There are three rules you must follow:
 - The SVG must consist of a group element `<g>` with the `map-type` attribute set to "regions". 
--
--
+- This `<g>` must be full of `<path>` elements, each of which represents one region.
+- Each `<path>` element must have a unique value for the `region` property, to distinguish it from other `<path>` elements.
 
-For example, here is a simple map that follows these three rules:
-```
+For example, here is what a simple map that follows these three rules looks like in the XML editor:
 
-```
+![image](https://github.com/user-attachments/assets/0f1b373d-4754-417a-a03c-1e6a59dc93a4)
 
-If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of, along with the `value` attribute (which will be discussed in a second)
+On the side, you can see the `map-type` attribute is set to "regions" for this group, as it should be.
 
-Additionally,
+**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed next).
+
+Additionally, for regions to have "value" (e.g, electoral vote counts for a US Presidential map), YAPms relies on each `<path>`/region element having the `value` attribute set. This attribute must be set to a numerical value, and can take on decimal values. Here is an example of attributes for a region worth 12:
+
+![image](https://github.com/user-attachments/assets/502e0c74-9455-4578-a51e-daedbea774a3)
+
+If you've used a GeoJSON or Shapefile, this attribute should be initialized to 1 for all regions.
 
 # Part 4: Other attributes
 
