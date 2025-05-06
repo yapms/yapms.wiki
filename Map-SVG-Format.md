@@ -2,9 +2,9 @@ This wiki will describe the format of YAPms SVGs, and how to make them from scra
 
 # Tools required (both PC exclusive):
 
-* Some sort of SVG graphics editor, the flagship program is Inkscape and when I asked Fish (the first/main YAPMS developer) said he uses those programs himself, so odds are YAPMS is designed with that type of code in mind, even if implicitly, especially since YAPMS is in beta.
+* Some sort of SVG graphics editor, the preferred program is Inkscape, and both YAPms developers use it to make maps.
 
-* Some sort of source-code editor, the flagship program is VSCode, and Fish said he uses it.
+* Some sort of source-code editor, the preferred program is VSCode.
 
 # Part 1: Have an SVG file at hand
 
