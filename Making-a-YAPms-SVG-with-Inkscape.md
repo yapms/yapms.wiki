@@ -1,10 +1,20 @@
 # This page is under construction.
 
-# Part 1: Tools
+# Part 1: Tools & Terminology
+## Tools
 For this guide, the only tool you'll need is [Inkscape](https://inkscape.org/), a program for editing SVG files. Throughout this guide, having the XML Editor open in Inkscape will be crucial. The XML Editor can be opened using this button in the top bar, or the corresponding shortcut, Ctrl+Shift+X:
 
 ![image](https://github.com/user-attachments/assets/78a82463-4aec-4d59-8cc5-a3fd072ad6b3)
 
+## Terminology
+YAPms SVG's are specially formatted SVG (scalar vector graphics) files. SVG is an application of XML (eXtensible Markup Language). As such, it is useful to understand some XML terms before proceeding further. You will need to know the following terms for this guide:
+- **attribute**: A name and its value which are included inside an XML tag. For example, in the tag `<path isbn="0-395-73679-X">`, `isbn` is the attribute name and the attribute's value is `0-395-73679-X`.
+- **element**: A block of text in an XML document made up of a start and end tag, and the content between the tags. For example, `<path id="path4249"></path>` and `<g id="g1">` are both elements.
+    - Element is another name for the "nodes" that you can select in Inkscape's XML Editor.
+- **child**: An XML element located inside another XML element.
+- **parent**: An XML element which contains another XML element. The XML element contained by the parent is the child element.
+
+Definitions were sourced from https://help.hcl-software.com/dom_designer/14.0.0/basic/H_XML_TERMINOLOGY_9844.html before editing.
 
 # Part 2: Obtaining an SVG
 There are two ways to get an SVG to be edited in Inkscape. The first is by importing a GeoJSON or Shapefile into YAPms at https://yapms.com/app/imported, which will automate much of the work for you. The second method is by downloading an SVG from online (Wikipedia usually has good ones) and setting all attributes yourself. You could also trace an image, which is covered in [this Inkscape guide](https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html).
@@ -28,10 +38,10 @@ For elections that may be more obscure, fictional, or from nations with less dev
 # Part 3: Adding basic structure
 A YAPms map relies upon some basic structure to be usable within the app. There are three rules you must follow:
 - The SVG must consist of a group element `<g>` with the `map-type` attribute set to "regions". 
-- This `<g>` must be full of `<path>` elements, each of which represents one region.
+- This `<g>` must contain `<path>` elements as children, each of which represents one region.
 - Each `<path>` element must have a unique value for the `region` property, to distinguish it from other `<path>` elements.
 
-**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of**, along with the `value` attribute (which is discussed later in this part).
+**If you have used a GeoJSON or Shapefile in creating your map, this basic structure has been taken care of, and you can skip to the explanation about the `value` attribute later in this part.**
 
 For example, here is what a simple map that follows these three rules looks like in the XML editor:
 
@@ -66,12 +76,22 @@ _Example of correctly set map-type attribute_
 
 If you import your map into YAPms after this stage, if all is done correctly, you should be able to interact with your regions, but only one region should be updated when you do. We will fix this in the next section.
 
-![clickSame](https://github.com/user-attachments/assets/f72c59ae-d012-4509-9c08-1eb413318a48)
+<img src="https://github.com/user-attachments/assets/f72c59ae-d012-4509-9c08-1eb413318a48" width="40%"/>
 
 _Example of interactions only updating one region_
 
 ## Setting the region attribute
-As mentioned in the end of the last section, only one region will be updated regardless of which region you click. This is obviously not what you want. To fix this, we need to set the region attribute on each `<path>`/region element to a unique value for that region. This can be done in the XML Editor by [continue, got interrupted by end of shift] 
+As mentioned in the end of the last section, only one region will be updated regardless of which region you click. This is obviously not what you want. To fix this, we need to set the region attribute on each `<path>`/region element to a unique value for that region. This can be done in the XML Editor by selecting your path element, pressing the + button in the top left corner of the attributes section, typing in "region" for Attribute Name and typing in a unique value for Attribute Value. **The region attribute can take on any text value, but that value must be unique and must be used only for that region.** Most YAPms maps use numbers for the region attribute, but you can also use more descriptive information, like a state abbreviation.
+
+![image](https://github.com/user-attachments/assets/61e92983-d408-464a-b9a8-3f643565dd9f)
+
+_Example of setting the region attribute to "1" for a path_
+
+Once you have set a unique region attribute for all paths, you should be able to interact with every region separately.
+
+<img src="https://github.com/user-attachments/assets/c5e2d4b0-0e5b-4f8f-9e25-3919b69df54b" width="40%"/>
+
+_Example of map with correctly set region attributes_
 
 ## Pitfalls/Debugging
 Some common missteps happen during the process of adding this structure to a map. These often have simple fixes.
@@ -88,7 +108,7 @@ Additionally, for regions to have "value" (e.g, electoral vote counts for a US P
 
 ![image](https://github.com/user-attachments/assets/502e0c74-9455-4578-a51e-daedbea774a3)
 
-If you've used a GeoJSON or Shapefile, this attribute should be initialized to 1 for all regions.
+**If you've used a GeoJSON or Shapefile, this attribute should be initialized to 1 for all regions.**
 
 # Part 4: Other attributes
 
