@@ -1,5 +1,5 @@
-## JSON formatting
-Some attributes in this section must be formatted using [JSON formatting](https://www.w3schools.com/js/js_json_intro.asp). There are a few rules about JSON you will need to know for this section.
+# JSON formatting
+Attributes in this guide must be formatted using [JSON formatting](https://www.w3schools.com/js/js_json_intro.asp). There are a few rules about JSON you will need to know for this guide.
 
 Fundamentally, JSON allows you to define [objects](https://www.w3schools.com/js/js_json_objects.asp). These objects have properties, which are similar to attributes. Properties have a key (name) and value, and a JSON property can take on any string as its value. An example JSON object is below:
 
@@ -17,9 +17,9 @@ _Array of two objects_
 
 _Array of three strings_
 
-We use these building blocks in our attributes to structure information about candidates and sources. Editing JSON (especially for candidate purposes) can be made less cognitively demanding through the use of a formatting tool like [JSON formatter](https://jsonformatter.org/).
+We use these building blocks in our attributes to structure information about candidates. Editing JSON (especially for candidate purposes) can be made less cognitively demanding through the use of a formatting tool like [JSON formatter](https://jsonformatter.org/).
 
-## Candidates
+# Candidates
 The default candidates of "Democrat" and "Republican" will not fit for most maps. In order to describe custom candidates for our map, we must set the `candidates` attribute on the top-level `svg` element to a JSON array of objects. These objects should have the following properties:
 
 - **id**: A unique identifier for this candidate, can be any string.
@@ -85,7 +85,7 @@ Once you have this candidate object created, you can set the value of the `candi
 
 ![image](https://github.com/user-attachments/assets/c9dbe2a5-4ac8-4990-ab1e-92b432bd847c)
 
-### Setting the winner of a region
+Setting the winner of a region
 
 If you would like a region to be filled in for a certain candidate(s) when the map is loaded, you can do that by setting the `candidate` attribute on that region's element to an array of JSON objects with the following properties:
 - **candidate**: the ID for the candidate getting value from this region
@@ -101,7 +101,7 @@ If you had two candidates splitting a region, you would set the attribute to:
 
 `[{"candidate":"3","count":3,"margin":0},{"candidate":"4","count":2,"margin":0}]`
 
-### Modifying the Tossup Candidate
+# Modifying the Tossup Candidate
 You can also specify a value for the `tossup-candidate` attribute to modify the name and margins for the default candidate. Just set the attribute to a candidate object as described above. For example:
 
 ```
@@ -117,7 +117,7 @@ You can also specify a value for the `tossup-candidate` attribute to modify the 
 }
 ```
 
-### Troubleshooting
+# Troubleshooting
 - I set my custom candidate array, but my candidates did not change from default
     - First, double check that you set the `candidates` attribute on the `svg` element, which is parent of all other elements.
     - Second, check that your JSON is formatted correctly. The "Validate" function on [JSON formatter](https://jsonformatter.org/) will alert you to any errors.
