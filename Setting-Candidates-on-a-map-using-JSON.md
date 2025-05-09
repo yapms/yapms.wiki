@@ -85,7 +85,7 @@ Once you have this candidate object created, you can set the value of the `candi
 
 ![image](https://github.com/user-attachments/assets/c9dbe2a5-4ac8-4990-ab1e-92b432bd847c)
 
-Setting the winner of a region
+# Setting the winner of a region
 
 If you would like a region to be filled in for a certain candidate(s) when the map is loaded, you can do that by setting the `candidate` attribute on that region's element to an array of JSON objects with the following properties:
 - **candidate**: the ID for the candidate getting value from this region
