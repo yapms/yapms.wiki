@@ -139,6 +139,7 @@ Just like changing information about candidates, changing the winner of a region
 
 ## Title
 _Note: As of 5/9/2025, the title on the side bar will not update when the map is imported. A fix is in the works._
+
 The title of a map refers to how that map is labeled on the side bar:
 
 <img src="https://github.com/user-attachments/assets/23fbc137-8a0a-4035-89b4-f63896354f94" width="30%"/>
@@ -151,6 +152,7 @@ _Example of setting the `title` attribute_
 
 ## Sourcing
 _Note: As of 5/9/2025, the sources on the side bar will not update when the map is imported. A fix is in the works._
+
 If you would like to cite sources you used in the creation of your map so that they show up on the side bar, you can do so by setting the `original-source` attribute on the top-level SVG. This property takes an [array](https://www.w3schools.com/js/js_json_arrays.asp) of strings as its value, where each string is a link. For example:
 
 `["https://wikipedia.org", "https://github.com"]`
