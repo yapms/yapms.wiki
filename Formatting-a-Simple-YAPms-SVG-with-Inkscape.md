@@ -1,5 +1,3 @@
-# This page is under construction.
-
 # Part 1: Tools & Terminology
 ## Tools
 For this guide, the only tool you'll need is [Inkscape](https://inkscape.org/), a program for editing SVG files. Throughout this guide, having the XML Editor open in Inkscape will be crucial. The XML Editor can be opened using this button in the top bar, or the corresponding shortcut, Ctrl+Shift+X:
