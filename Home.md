@@ -1,1 +1,3 @@
-[How to create a custom map](https://github.com/yapms/yapms/wiki/Map-SVG-Format)
+[How to create a custom map with Inkscape (Guide 1)](https://github.com/yapms/yapms/wiki/Formatting-a-YAPms-SVG-with-Inkscape)
+
+[How to create a custom map (Guide 2)](https://github.com/yapms/yapms/wiki/Map-SVG-Format)
