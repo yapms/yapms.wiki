@@ -16,6 +16,8 @@ YAPms SVG's are specially formatted SVG (scalar vector graphics) files. SVG is a
 
 Definitions were sourced from https://help.hcl-software.com/dom_designer/14.0.0/basic/H_XML_TERMINOLOGY_9844.html before editing.
 
+Additionally, you will want to know what a [string](https://en.wikipedia.org/wiki/String_(computer_science)) (the Computer Science term) is. Wikipedia describes a string as a "sequence of characters". For example, "tree" is a string of 4 characters.
+
 # Part 2: Obtaining an SVG
 There are two ways to get an SVG to be edited in Inkscape. The first is by importing a GeoJSON or Shapefile into YAPms at https://yapms.com/app/imported, which will automate much of the work for you. The second method is by downloading an SVG from online (Wikipedia usually has good ones) and setting all attributes yourself. You could also trace an image, which is covered in [this Inkscape guide](https://inkscape-manuals.readthedocs.io/en/latest/tracing-an-image.html).
 
@@ -123,10 +125,64 @@ The `disabled` and `locked` attributes determine whether or not a region is the 
 - "disabled" (Cannot be interacted with and does not contribute to a candidates total)
 - "locked" (Cannot be interacted with, but does contribute to a candidates total)
 
-Both attributes can only take on two values, "true" and "false".
+Both attributes can only take on two values, "true" and "false". These attributes can also be modified in the app.
 
 # Part 5: Map metadata
-You may have noticed, up to this point, we have not changed any information about the candidates, title, or source of the map. Our map may also have no borders if we made it ourselves. Configuring these attributes of our map will be the topic of this section.
+You may have noticed, up to this point, we have not changed any information about the candidates, title, or source of the map. Our map may also have no borders if we made it ourselves. All of these aspects of our map can be customized using more attributes. Configuring these attributes of our map will be the topic of this section.
 
-## 
+## Candidates
+The default candidates of "Democrat" and "Republican" will not fit for most maps. To customize the name, colors, and default values for candidates on your map:
+- Import your map into YAPms
+- Modify the candidates using the Candidates dialog as normal
+- Open the Custom Map dialog and hit "Export Current Map as SVG". This map will contain your changes.
 
+### Setting the winner of a region
+Just like changing information about candidates, changing the winner of a region can also be done in the app. Just simply fill or split the region as you normally would, and then Export Current Map as SVG. If you edit the value of a region, those changes will also be reflected.
+
+## Title
+_Note: As of 5/9/2025, the title on the side bar will not update when the map is imported. A fix is in the works._
+The title of a map refers to how that map is labeled on the side bar:
+
+<img src="https://github.com/user-attachments/assets/23fbc137-8a0a-4035-89b4-f63896354f94" width="30%"/>
+
+To set this title to a string of your choosing simply set the `title` attribute on the top-level `svg` element in Inkscape.
+
+![image](https://github.com/user-attachments/assets/e9bfe77c-4e47-4854-aab8-774acdd1a6ea)
+
+_Example of setting the `title` attribute_
+
+## Sourcing
+_Note: As of 5/9/2025, the sources on the side bar will not update when the map is imported. A fix is in the works._
+If you would like to cite sources you used in the creation of your map so that they show up on the side bar, you can do so by setting the `original-source` attribute on the top-level SVG. This property takes an [array](https://www.w3schools.com/js/js_json_arrays.asp) of strings as its value, where each string is a link. For example:
+
+`["https://wikipedia.org", "https://github.com"]`
+
+In YAPms, you should see your sources appear at the bottom of the sidebar.
+
+## Default Mode
+When using certain maps, especially in countries that use forms of proportional representation, it does not make sense to fill regions and give all value to one candidate. To address this problem, you can set the `default-mode` property on the top-level SVG element to any mode to make YAPms default to that mode when the map is loaded.
+
+`default-mode` can take on 5 values: "fill", "split", "edit", "disable", and "lock".
+
+## Borders
+Sometimes when working with maps, it may be that the original creator of that map did not put any borders between paths. This can make it hard to distinguish between individual regions on a map. A lack of borders is also usually present in maps derived from GeoJSON. You can get an understanding of what this looks like by going into a map on YAPms and setting your Border Width to 0% in the options dialog.
+
+To address this problem, YAPms inserts borders between regions on the fly. This also allows these borders between regions to resize as you zoom in or out. You can tune how large these borders are using two attributes on the top-level `svg` element.
+
+- **auto-border-stroke-width**: How large the borders between regions should be
+    - Most maps use 1. For maps with fewer, larger regions, 3 or 5 are decent values.
+- **auto-border-stroke-width-limit**: The upper limit for how large this separation can possibly be if you are zoomed out
+    - Almost always set to 1/10th of `auto-border-stroke-width`
+
+Values for these two properties must be numerical.
+
+**If you imported a GeoJSON, these properties have already been set to a default value for you. You can still change them.**
+
+## Action Groups
+"Action Groups" refer to groups of regions that can be filled in as a group by holding Ctrl+G when you fill one. They are used sparingly in official maps, but the USA counties map is a good example.
+
+Action groups are defined by setting the `action-groups` property on the top-level SVG. This property contains the label for the action group you want to set up. For example, "States".
+
+From there, you can assign regions to different groups by setting the `action-group` property to a numerical value corresponding to that group. For example, to put a region in the 4th group, you would set `action-group` to "4".
+
+You can define multiple action groups by listing multiple types of groupings separated by a comma. On the top-level SVG, you would set the `action-groups` attribute to something like "States,Combined Statistical Areas". Then, to assign a region to the 4th state and the 12th CSA, for example, you would set the `action-group` attribute for that region to "4,12".
