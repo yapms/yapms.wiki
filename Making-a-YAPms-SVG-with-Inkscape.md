@@ -110,7 +110,20 @@ Additionally, for regions to have "value" (e.g, electoral vote counts for a US P
 
 **If you've used a GeoJSON or Shapefile, this attribute should be initialized to 1 for all regions.**
 
-# Part 4: Other attributes
+# Part 4: Other Region Attributes
+## short-name & long-name
+The `short-name` and `long-name` attributes determine how a region is described to a user. The value of `long-name` is used in titles for dialogs like the split and edit dialogs, and the `short-name` attribute is used for the region tooltip.
+
+![image](https://github.com/user-attachments/assets/35ccab51-44b8-4e44-b503-07f85ceedbfa)
+
+_Example of long-name being used_
+
+## disabled & locked
+The `disabled` and `locked` attributes determine whether or not a region is the corresponding states:
+- "disabled" (Cannot be interacted with and does not contribute to a candidates total)
+- "locked" (Cannot be interacted with, but does contribute to a candidates total)
+
+Both attributes can only take on two values, "true" and "false".
 
 # Part 5: Map metadata
 You may have noticed, up to this point, we have not changed any information about the candidates, title, or source of the map. Our map may also have no borders if we made it ourselves. Configuring these attributes of our map will be the topic of this section.
