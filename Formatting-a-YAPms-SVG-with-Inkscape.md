@@ -181,8 +181,8 @@ Values for these two properties must be numerical.
 ## Action Groups
 "Action Groups" refer to groups of regions that can be filled in as a group by holding Ctrl+G when you fill one. They are used sparingly in official maps, but the USA counties map is a good example.
 
-Action groups are defined by setting the `action-groups` property on the top-level SVG. This property contains the label for the action group you want to set up. For example, "States".
+Action groups are defined by setting the `action-groups` attribute on the top-level SVG. This property contains the label for the action group you want to set up. For example, "States".
 
-From there, you can assign regions to different groups by setting the `action-group` property to a numerical value corresponding to that group. For example, to put a region in the 4th group, you would set `action-group` to "4".
+From there, you can assign regions to different groups by setting the `action-group` attribute to a numerical value corresponding to that group. For example, to put a region in the 4th group, you would set `action-group` to "4".
 
 You can define multiple action groups by listing multiple types of groupings separated by a comma. On the top-level SVG, you would set the `action-groups` attribute to something like "States,Combined Statistical Areas". Then, to assign a region to the 4th state and the 12th CSA, for example, you would set the `action-group` attribute for that region to "4,12".
