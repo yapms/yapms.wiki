@@ -1,3 +1,5 @@
+# There is a more recent, simplified & more precise guide for this process. You can find it [here](https://github.com/yapms/yapms/wiki/Formatting-a-YAPms-SVG-with-Inkscape)
+ 
 This wiki will describe the format of YAPms SVGs, and how to make them from scratch.
 
 # Tools required (both PC exclusive):
